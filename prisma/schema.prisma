@@ -1,0 +1,200 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─── Portfolio content ──────────────────────────────────────────────────
+
+model Profile {
+  id           Int      @id @default(1)
+  name         String
+  title        String // e.g. "Managing Director"
+  company      String // e.g. "ekhone.com"
+  companyUrl   String   @default("")
+  headline     String
+  bio          String
+  story        String   @default("") // the longer "how I got here" narrative
+  quote        String   @default("")
+  location     String   @default("")
+  email        String
+  phone        String   @default("")
+  avatar       String   @default("")
+  bookingUrl   String   @default("") // Calendly / meeting link
+  profileUrl   String   @default("") // company profile / bio PDF
+  openTo       Boolean  @default(true) // "Open to partnerships" badge
+  expertiseTags String[] @default([])
+  socials      Json     @default("{}")
+  updatedAt    DateTime @updatedAt
+}
+
+model Stat {
+  id    String @id @default(cuid())
+  value String
+  label String
+  order Int    @default(0)
+}
+
+/// Career journey: digital marketer → leader → founder
+model Milestone {
+  id           String  @id @default(cuid())
+  year         String
+  title        String
+  organization String  @default("")
+  description  String  @default("")
+  highlight    Boolean @default(false)
+  order        Int     @default(0)
+}
+
+model Expertise {
+  id          String @id @default(cuid())
+  title       String
+  description String @default("")
+  icon        String @default("target")
+  order       Int    @default(0)
+}
+
+model Venture {
+  id          String  @id @default(cuid())
+  name        String
+  role        String
+  period      String  @default("")
+  description String  @default("")
+  url         String  @default("")
+  logo        String  @default("")
+  featured    Boolean @default(false)
+  order       Int     @default(0)
+}
+
+model Achievement {
+  id          String @id @default(cuid())
+  title       String
+  issuer      String @default("")
+  year        String @default("")
+  kind        String @default("Award") // Award · Feature · Speaking · Certification
+  description String @default("")
+  url         String @default("")
+  order       Int    @default(0)
+}
+
+model Testimonial {
+  id        String  @id @default(cuid())
+  quote     String
+  name      String
+  position  String  @default("")
+  company   String  @default("")
+  avatar    String  @default("")
+  published Boolean @default(true)
+  order     Int     @default(0)
+}
+
+model Insight {
+  id        String  @id @default(cuid())
+  title     String
+  excerpt   String  @default("")
+  kind      String  @default("Article") // Article · Interview · Talk · Podcast
+  source    String  @default("")
+  date      String  @default("")
+  url       String  @default("")
+  cover     String  @default("")
+  published Boolean @default(true)
+  order     Int     @default(0)
+}
+
+model Client {
+  id    String @id @default(cuid())
+  name  String
+  logo  String @default("")
+  url   String @default("")
+  order Int    @default(0)
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String   @default("")
+  company   String   @default("")
+  topic     String   @default("General")
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// Brute-force protection for admin login + contact form
+model RateLimitHit {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
+
+// ─── Better Auth ────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}

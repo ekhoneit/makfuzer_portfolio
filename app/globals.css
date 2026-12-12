@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme tokens (RGB channels) — dark "midnight & gold" is the default ─── */
+@layer base {
+  :root,
+  .dark {
+    color-scheme: dark;
+    --bg: 7 12 24;
+    --surface: 12 19 36;
+    --elevated: 19 28 50;
+    --fg: 234 238 246;
+    --muted: 141 153 179;
+    --ink: 214 226 255;
+    --navy: 14 26 54;
+    --line: rgba(190, 206, 255, 0.1);
+    --gold: 214 178 98;
+    --gold-soft: 236 210 148;
+    --gold-deep: 178 140 62;
+    --sky: 96 165 250;
+    --live: 52 211 153;
+    --glow-gold: rgba(214, 178, 98, 0.16);
+    --glow-sky: rgba(96, 165, 250, 0.12);
+  }
+  .light {
+    color-scheme: light;
+    /* Cool ivory & deep navy */
+    --bg: 245 247 251;
+    --surface: 255 255 255;
+    --elevated: 235 239 247;
+    --fg: 11 21 44;
+    --muted: 86 99 126;
+    --ink: 11 21 44;
+    --navy: 14 26 54;
+    --line: rgba(11, 21, 44, 0.1);
+    --gold: 160 118 30;
+    --gold-soft: 196 154 64;
+    --gold-deep: 124 90 18;
+    --sky: 37 99 235;
+    --live: 5 150 105;
+    --glow-gold: rgba(196, 154, 64, 0.16);
+    --glow-sky: rgba(37, 99, 235, 0.08);
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-fg antialiased; transition: background-color 0.3s ease, color 0.3s ease; }
+  ::selection { background: rgb(var(--gold) / 0.35); }
+  :focus-visible { outline: 2px solid rgb(var(--gold)); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { letter-spacing: -0.015em; }
+
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--gold) / 0.35) transparent; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--gold) / 0.35); border-radius: 999px; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@layer components {
+  .card { @apply relative rounded-2xl border border-line bg-surface; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_20px_50px_-25px_rgb(var(--gold)/0.45)]; }
+  .kicker { @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold; }
+  .kicker::before { content: ""; @apply h-px w-8 bg-gold/70; }
+  .tag { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-ink/[0.04] px-3 py-1 text-xs text-fg/80; }
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply btn text-[#0b1530] shadow-[0_10px_30px_-12px_rgb(var(--gold)/0.7)] hover:shadow-[0_14px_36px_-10px_rgb(var(--gold)/0.85)] hover:brightness-105;
+    background-image: linear-gradient(135deg, rgb(var(--gold-soft)), rgb(var(--gold)) 55%, rgb(var(--gold-deep)));
+  }
+  .btn-outline { @apply btn border border-line bg-ink/[0.03] text-fg hover:border-gold/50 hover:text-gold; }
+  /* Admin uses compact, squarer controls */
+  .btn-primary { @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-gold px-4 text-sm font-semibold text-[#0b1530] transition hover:brightness-110 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-line bg-ink/[0.03] px-4 text-sm text-fg transition hover:border-gold/40 disabled:pointer-events-none disabled:opacity-50; }
+  .input {
+    @apply w-full rounded-xl border border-line bg-ink/[0.03] px-4 py-3 text-sm text-fg placeholder:text-muted/60 outline-none transition focus:border-gold/60 focus:ring-2 focus:ring-gold/20;
+  }
+  .text-gold-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, rgb(var(--gold-soft)), rgb(var(--gold)) 50%, rgb(var(--gold-deep)));
+  }
+  .section { @apply py-20 md:py-28; }
+}
+
+/* Decorative backgrounds — gradients only (cheap to paint) */
+.bg-glow {
+  background:
+    radial-gradient(700px 380px at 15% 0%, var(--glow-gold), transparent 70%),
+    radial-gradient(600px 360px at 90% 30%, var(--glow-sky), transparent 70%);
+}
+.bg-dots {
+  background-image: radial-gradient(rgb(var(--ink) / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+}
+.mask-fade-x { mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
