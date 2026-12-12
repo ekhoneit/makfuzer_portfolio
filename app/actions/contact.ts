@@ -1,5 +1,7 @@
 "use server";
 
+import { updateTag } from "next/cache";
+import { TAGS } from "@/lib/server/admin-data";
 import { prisma } from "@/lib/server/db";
 import { clientIp, isRateLimited, recordHit } from "@/lib/server/rate-limit";
 import { contactSchema } from "@/lib/validators";
@@ -30,6 +32,7 @@ export async function sendMessage(_prev: ContactState, formData: FormData): Prom
     await recordHit(key);
     const { name, email, phone, organization, topic, body } = parsed.data;
     await prisma.message.create({ data: { name, email, phone, company: organization, topic, body } });
+    updateTag(TAGS.messages); // new message shows in the admin inbox/badge immediately
     return { ok: true };
   } catch (err) {
     console.error("[contact]", err);

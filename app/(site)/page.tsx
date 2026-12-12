@@ -12,9 +12,10 @@ import Testimonials from "@/components/site/sections/Testimonials";
 import Insights from "@/components/site/sections/Insights";
 import ContactSection from "@/components/site/sections/ContactSection";
 
-// Static + ISR: regenerated instantly when content changes in the admin panel
-// (revalidatePath) or hourly as a fallback.
-export const revalidate = 3600;
+// Rendered per request from cached data (lib/server/content.ts): the Docker build
+// has no database access, so nothing is baked in at build time. Admin saves
+// expire the cache tag, so changes appear instantly.
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const { profile, stats, milestones, expertise, ventures, achievements, testimonials, insights, clients } =

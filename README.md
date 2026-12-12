@@ -34,3 +34,18 @@ npm run dev
 Admin: http://localhost:3000/admin_panel — sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` (password ≥ 12 chars).
 
 If the database is unreachable, the public site falls back to `data/portfolio.json`.
+
+## Deploy with Docker (Dokploy)
+
+The `Dockerfile` builds a small image (~230 MB: Next.js `standalone` server on `node:22-alpine`).
+
+1. Dokploy → Create Application → connect this GitHub repo, branch `main`.
+2. **Build Type:** Dockerfile · **Docker File:** `Dockerfile` · **Docker Context Path:** `.`
+3. **Environment:** paste the values from `.env`, and change:
+   - `BETTER_AUTH_URL` → the live URL, e.g. `https://makfuzer.com`
+   - `DATABASE_URL` → on the same VPS, the internal DB host is fastest (no public internet round-trip).
+4. **Domains:** add the domain, container port **3000**, HTTPS on.
+
+No build arguments are needed: every setting is read at runtime, so the image contains no secrets.
+
+**Database changes:** migrations do not run inside the container. When `prisma/schema.prisma` changes, run `npm run db:deploy` from your PC before deploying.

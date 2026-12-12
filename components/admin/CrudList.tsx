@@ -193,7 +193,7 @@ export default function CrudList({
                 key={t.field}
                 title={t.label}
                 disabled={pending}
-                onClick={() => run(() => toggleItem(kind, row.id, t.field), "Updated.")}
+                onClick={() => run(() => toggleItem(kind, row.id, t.field, !row[t.field]), "Updated.")}
                 className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-ink/5 hover:text-gold"
               >
                 {t.kind === "star" ? (

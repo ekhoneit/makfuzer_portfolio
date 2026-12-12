@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { ExternalLink, LogOut } from "lucide-react";
 import { requireAdmin } from "@/lib/server/admin";
-import { prisma } from "@/lib/server/db";
+import { getUnreadCount } from "@/lib/server/admin-data";
 import { logoutAction } from "../actions/auth";
 import AdminNav from "@/components/admin/AdminNav";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
-  const session = await requireAdmin();
-  const unread = await prisma.message.count({ where: { read: false } });
+  const [session, unread] = await Promise.all([requireAdmin(), getUnreadCount().catch(() => 0)]);
 
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">

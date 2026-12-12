@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { updateTag } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/server/db";
 import { requireAdmin } from "@/lib/server/admin";
@@ -17,6 +17,8 @@ import {
   ventureSchema,
 } from "@/lib/validators";
 import type { Kind } from "@/lib/kinds";
+import { TAGS } from "@/lib/server/admin-data";
+import { PORTFOLIO_TAG } from "@/lib/server/content";
 
 export type ActionResult = { ok: true; id?: string } | { ok: false; error: string };
 
@@ -24,7 +26,6 @@ type Delegate = {
   create(args: { data: any }): Promise<{ id: string }>;
   update(args: { where: { id: string }; data: any }): Promise<unknown>;
   delete(args: { where: { id: string } }): Promise<unknown>;
-  findUniqueOrThrow(args: { where: { id: string } }): Promise<Record<string, unknown>>;
 };
 
 /** Every list-type section of the site: its table, validator and toggleable fields. */
@@ -40,9 +41,10 @@ const MODELS: Record<Kind, { db: () => Delegate; schema: z.ZodTypeAny; toggles: 
 };
 const kindSchema = z.enum(Object.keys(MODELS) as [Kind, ...Kind[]]);
 
-function refresh() {
-  revalidatePath("/");
-  revalidatePath("/admin_panel", "layout");
+/** Expire the touched admin tag, plus the public page's data for any content change. */
+function refresh(tag: string) {
+  updateTag(tag);
+  if (tag !== TAGS.messages) updateTag(PORTFOLIO_TAG);
 }
 
 function fail(err: unknown): ActionResult {
@@ -55,11 +57,11 @@ function fail(err: unknown): ActionResult {
 }
 
 /** Wraps every mutation: auth check → validation → write → cache refresh. */
-async function guarded(fn: () => Promise<string | void>): Promise<ActionResult> {
+async function guarded(tag: string, fn: () => Promise<string | void>): Promise<ActionResult> {
   await requireAdmin();
   try {
     const id = await fn();
-    refresh();
+    refresh(tag);
     return { ok: true, id: id ?? undefined };
   } catch (err) {
     return fail(err);
@@ -68,7 +70,7 @@ async function guarded(fn: () => Promise<string | void>): Promise<ActionResult> 
 
 // ─── Profile ────────────────────────────────────────────────────────────
 export async function saveProfile(input: unknown) {
-  return guarded(async () => {
+  return guarded(TAGS.profile, async () => {
     const data = profileSchema.parse(input);
     await prisma.profile.upsert({ where: { id: 1 }, update: data, create: { id: 1, ...data } });
   });
@@ -76,8 +78,9 @@ export async function saveProfile(input: unknown) {
 
 // ─── Generic CRUD for list sections ─────────────────────────────────────
 export async function saveItem(kind: Kind, id: string | null, input: unknown) {
-  return guarded(async () => {
-    const m = MODELS[kindSchema.parse(kind)];
+  const k = kindSchema.parse(kind);
+  return guarded(TAGS.kind(k), async () => {
+    const m = MODELS[k];
     const data = m.schema.parse(input);
     if (id) {
       await m.db().update({ where: { id: idSchema.parse(id) }, data });
@@ -88,29 +91,30 @@ export async function saveItem(kind: Kind, id: string | null, input: unknown) {
 }
 
 export async function deleteItem(kind: Kind, id: string) {
-  return guarded(async () => {
-    await MODELS[kindSchema.parse(kind)].db().delete({ where: { id: idSchema.parse(id) } });
+  const k = kindSchema.parse(kind);
+  return guarded(TAGS.kind(k), async () => {
+    await MODELS[k].db().delete({ where: { id: idSchema.parse(id) } });
   });
 }
 
-export async function toggleItem(kind: Kind, id: string, field: string) {
-  return guarded(async () => {
-    const m = MODELS[kindSchema.parse(kind)];
+/** Sets an on/off field directly (the client sends the new value) — one write, no read. */
+export async function toggleItem(kind: Kind, id: string, field: string, value: boolean) {
+  const k = kindSchema.parse(kind);
+  return guarded(TAGS.kind(k), async () => {
+    const m = MODELS[k];
     if (!m.toggles.includes(field)) throw new Error("Field cannot be toggled");
-    const where = { id: idSchema.parse(id) };
-    const row = await m.db().findUniqueOrThrow({ where });
-    await m.db().update({ where, data: { [field]: !row[field] } });
+    await m.db().update({ where: { id: idSchema.parse(id) }, data: { [field]: Boolean(value) } });
   });
 }
 
 // ─── Messages ───────────────────────────────────────────────────────────
 export async function setMessageRead(id: string, read: boolean) {
-  return guarded(async () => {
+  return guarded(TAGS.messages, async () => {
     await prisma.message.update({ where: { id: idSchema.parse(id) }, data: { read: Boolean(read) } });
   });
 }
 export async function deleteMessage(id: string) {
-  return guarded(async () => {
+  return guarded(TAGS.messages, async () => {
     await prisma.message.delete({ where: { id: idSchema.parse(id) } });
   });
 }

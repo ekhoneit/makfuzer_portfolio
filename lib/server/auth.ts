@@ -30,8 +30,8 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 12, // 12 hours
     updateAge: 60 * 60, // refresh at most hourly
     // Signed, short-lived session cache in the cookie: skips a DB round-trip on
-    // most admin navigations. Sign-out clears it immediately.
-    cookieCache: { enabled: true, maxAge: 2 * 60 },
+    // almost every admin navigation (the DB is ~200 ms away). Sign-out clears it immediately.
+    cookieCache: { enabled: true, maxAge: 10 * 60 },
   },
   advanced: {
     cookiePrefix: "mr_admin",

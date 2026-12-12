@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { auth } from "@/lib/server/auth";
 import { prisma } from "@/lib/server/db";
 import { adminEnv, safeEqual, syncAdminUser } from "@/lib/server/admin";
@@ -18,10 +19,12 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   const ipKey = `login:${ip}`;
   const globalKey = "login:global";
 
-  if (
-    (await isRateLimited(ipKey, 5, WINDOW)) ||
-    (await isRateLimited(globalKey, 100, 60 * 60 * 1000))
-  ) {
+  // Both limits checked in parallel — one round-trip instead of two.
+  const [ipLimited, globalLimited] = await Promise.all([
+    isRateLimited(ipKey, 5, WINDOW),
+    isRateLimited(globalKey, 100, 60 * 60 * 1000),
+  ]);
+  if (ipLimited || globalLimited) {
     return { error: "Too many attempts. Please try again in 15 minutes." };
   }
 
@@ -42,26 +45,41 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   const passOk = parsed.success ? safeEqual(parsed.data.password, env.password) : false;
 
   if (!parsed.success || !emailOk || !passOk) {
-    await recordHit(ipKey);
-    await recordHit(globalKey);
+    await Promise.all([recordHit(ipKey), recordHit(globalKey)]);
     await sleep(400 + Math.floor(Math.random() * 400));
     return { error: "Invalid email or password." };
   }
 
-  try {
-    await syncAdminUser();
-    // Single active admin session: revoke every previous session first.
-    await prisma.session.deleteMany({ where: { user: { email: env.email } } });
-    await auth.api.signInEmail({
+  const signIn = async () =>
+    auth.api.signInEmail({
       body: { email: env.email, password: env.password },
       headers: await headers(),
     });
+
+  let token: string | undefined;
+  try {
+    // Fast path: the DB user already matches env → sign in directly.
+    // Slow path (first login, or ADMIN_PASSWORD changed in env): sync the user, then retry once.
+    try {
+      token = (await signIn()).token;
+    } catch {
+      await syncAdminUser();
+      token = (await signIn()).token;
+    }
   } catch (err) {
     console.error("[admin] sign-in failed", err);
     return { error: "Sign-in failed. Check server logs." };
   }
 
-  await clearHits(ipKey);
+  // Housekeeping runs after the response is sent, so the user isn't kept waiting:
+  // keep only this new session (single active admin session) and reset the counter.
+  after(async () => {
+    await Promise.all([
+      prisma.session.deleteMany({ where: { user: { email: env.email }, NOT: { token } } }),
+      clearHits(ipKey),
+    ]).catch((e) => console.error("[admin] post-login cleanup", e));
+  });
+
   redirect("/admin_panel");
 }
 

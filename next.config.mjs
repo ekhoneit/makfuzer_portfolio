@@ -27,6 +27,12 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Docker (Dockerfile sets NEXT_STANDALONE=1): self-contained server, small image.
+  ...(process.env.NEXT_STANDALONE === "1" && {
+    output: "standalone",
+    // make sure the Alpine Prisma engine is copied into the standalone bundle
+    outputFileTracingIncludes: { "/**": ["./node_modules/.prisma/client/libquery_engine-linux-musl*"] },
+  }),
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

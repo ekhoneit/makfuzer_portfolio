@@ -1,23 +1,11 @@
 import Link from "next/link";
 import { Route, Building2, Trophy, Newspaper, MessageSquareQuote, Handshake, Inbox, ArrowRight } from "lucide-react";
-import { prisma } from "@/lib/server/db";
+import { getDashboard } from "@/lib/server/admin-data";
 import { requireAdmin } from "@/lib/server/admin";
 
 export default async function Dashboard() {
-  await requireAdmin();
-  const [milestones, ventures, achievements, insights, testimonials, clients, messages, unread, recent, topics] =
-    await Promise.all([
-      prisma.milestone.count(),
-      prisma.venture.count(),
-      prisma.achievement.count(),
-      prisma.insight.count({ where: { published: true } }),
-      prisma.testimonial.count({ where: { published: true } }),
-      prisma.client.count(),
-      prisma.message.count(),
-      prisma.message.count({ where: { read: false } }),
-      prisma.message.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
-      prisma.message.groupBy({ by: ["topic"], _count: { _all: true } }),
-    ]);
+  const [, d] = await Promise.all([requireAdmin(), getDashboard()]);
+  const { milestones, ventures, achievements, insights, testimonials, clients, messages, unread, recent, topics } = d;
 
   const cards = [
     { label: "Inbox", value: messages, sub: `${unread} unread`, href: "/admin_panel/messages", icon: Inbox },
@@ -64,7 +52,7 @@ export default async function Dashboard() {
                   <span className="shrink-0 font-medium">{m.name}</span>
                   <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[10px] text-muted">{m.topic}</span>
                   <span className="truncate text-muted">{m.body}</span>
-                  <span className="ml-auto shrink-0 text-[11px] text-muted">{m.createdAt.toLocaleDateString()}</span>
+                  <span className="ml-auto shrink-0 text-[11px] text-muted">{new Date(m.createdAt).toLocaleDateString()}</span>
                 </li>
               ))}
             </ul>
@@ -77,16 +65,14 @@ export default async function Dashboard() {
             <p className="mt-4 text-sm text-muted">Nothing yet.</p>
           ) : (
             <ul className="mt-4 space-y-3">
-              {topics
-                .sort((a, b) => b._count._all - a._count._all)
-                .map((t) => (
+              {topics.map((t) => (
                   <li key={t.topic}>
                     <div className="flex justify-between text-sm">
                       <span>{t.topic}</span>
-                      <span className="text-muted">{t._count._all}</span>
+                      <span className="text-muted">{t.count}</span>
                     </div>
                     <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink/[0.07]">
-                      <div className="h-full rounded-full bg-gold" style={{ width: `${(t._count._all / messages) * 100}%` }} />
+                      <div className="h-full rounded-full bg-gold" style={{ width: `${(t.count / messages) * 100}%` }} />
                     </div>
                   </li>
                 ))}
