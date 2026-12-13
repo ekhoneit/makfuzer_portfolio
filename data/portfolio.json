@@ -2,135 +2,134 @@
   "profile": {
     "name": "Md. Makfuzer Rahman",
     "title": "Managing Director",
-    "company": "ekhone.com",
+    "company": "Ekhone",
     "companyUrl": "https://ekhone.com",
-    "headline": "From running digital campaigns to running a company — I help brands grow, teams lead and ideas turn into businesses.",
-    "bio": "I began my career as a digital marketer, learning how brands win attention one campaign at a time. Over the years that work grew into leading teams, shaping strategy for businesses and, eventually, founding ekhone.com — where I now lead as Managing Director.",
-    "story": "Every role taught me something the next one needed. Marketing taught me how customers think. Leading teams taught me that people build companies, not plans. Building ekhone.com taught me to turn both into something that lasts. Today I focus on growth strategy, partnerships and building a company culture where good people do their best work.",
-    "quote": "Growth isn't a campaign. It's a habit you build into the company.",
+    "headline": "Brand builder and digital marketer, now running Ekhone, an online shop for electronics and everyday essentials in Bangladesh.",
+    "bio": "I'm Md. Makfuzer Rahman, known to many as M.R. Mithun. I studied business at the Institute of Business Administration (IBA), University of Dhaka, and built my career in brand management and digital marketing. Today I lead Ekhone as Managing Director.",
+    "story": "I started in brand management at Omicon Group of Industries, first as Assistant Brand Manager and then as Brand Manager. At Online Tech Academy, a Dhaka e-learning platform for digital business, digital marketing and entrepreneurship, I worked as Brand Development Specialist and Digital Marketing Strategist. At Ekhone I bring that brand and marketing experience to e-commerce, selling electronics, gadgets and home essentials online across Bangladesh.",
+    "quote": "",
     "location": "Dhaka, Bangladesh",
     "email": "contact@ekhone.com",
     "phone": "",
-    "avatar": "",
+    "avatar": "https://res.cloudinary.com/ngte9k4x/image/upload/v1797078208/makfuzer-portfolio/profile/zuzkuaw9dpgl11hmhhza.jpg",
     "bookingUrl": "",
     "profileUrl": "",
     "openTo": true,
     "expertiseTags": [
-      "Business Leadership",
+      "Brand Management",
       "Digital Marketing",
       "Brand Strategy",
-      "Growth & Partnerships",
-      "Team Building",
-      "Digital Transformation"
+      "E-commerce",
+      "Business Leadership",
+      "Digital Business"
     ],
     "socials": {
-      "linkedin": "https://www.linkedin.com/",
-      "facebook": "https://www.facebook.com/",
-      "website": "https://ekhone.com"
+      "linkedin": "https://www.linkedin.com/in/makfuzer",
+      "facebook": "https://www.facebook.com/makfuzer",
+      "website": "https://ekhone.com",
+      "instagram": "",
+      "twitter": "",
+      "youtube": ""
     }
   },
-  "stats": [
-    { "id": "s1", "value": "10+", "label": "Years in digital business", "order": 0 },
-    { "id": "s2", "value": "100+", "label": "Brands & businesses served", "order": 1 },
-    { "id": "s3", "value": "500+", "label": "Campaigns delivered", "order": 2 },
-    { "id": "s4", "value": "1", "label": "Company built from the ground up", "order": 3 }
-  ],
+  "stats": [],
   "milestones": [
     {
       "id": "m1",
       "year": "Present",
       "title": "Managing Director",
-      "organization": "ekhone.com",
-      "description": "Leading the company's vision, growth strategy, partnerships and teams across product, technology and marketing.",
+      "organization": "Ekhone",
+      "description": "Leading Ekhone, an online shop in Bangladesh selling electronics, gadgets and home essentials.",
       "highlight": true,
       "order": 0
     },
     {
       "id": "m2",
-      "year": "Founded",
-      "title": "Founder",
-      "organization": "ekhone.com",
-      "description": "Turned years of client work into a company of its own — built the first team, the first products and the first client base.",
-      "highlight": true,
+      "year": "Earlier",
+      "title": "Brand Development Specialist · Digital Marketing Strategist",
+      "organization": "Online Tech Academy",
+      "description": "Brand development and digital marketing for a Dhaka-based e-learning platform teaching digital business, digital marketing and entrepreneurship.",
+      "highlight": false,
       "order": 1
     },
     {
       "id": "m3",
       "year": "Earlier",
-      "title": "Digital Marketing Lead",
-      "organization": "Agency & brand roles",
-      "description": "Led marketing teams and owned growth strategy for multiple brands — budgets, channels, results.",
+      "title": "Assistant Brand Manager → Brand Manager",
+      "organization": "Omicon Group of Industries",
+      "description": "Brand management at a Dhaka-based group of companies.",
       "highlight": false,
       "order": 2
     },
     {
       "id": "m4",
-      "year": "Start",
-      "title": "Digital Marketer",
-      "organization": "Where it began",
-      "description": "Started hands-on: social media, search, content and paid campaigns. Learned how customers actually behave online.",
+      "year": "Education",
+      "title": "Business studies",
+      "organization": "Institute of Business Administration (IBA), University of Dhaka",
+      "description": "Business education at Bangladesh's leading business school.",
       "highlight": false,
       "order": 3
     }
   ],
   "expertise": [
-    { "id": "e1", "title": "Business Leadership", "description": "Setting direction, building teams and running a company with clear priorities and accountable growth.", "icon": "compass", "order": 0 },
-    { "id": "e2", "title": "Digital Marketing Strategy", "description": "Full-funnel strategy across search, social, content and paid — built on a decade of hands-on campaign work.", "icon": "megaphone", "order": 1 },
-    { "id": "e3", "title": "Brand Building", "description": "Positioning brands so they are remembered, trusted and chosen — from start-ups to established businesses.", "icon": "sparkles", "order": 2 },
-    { "id": "e4", "title": "Growth & Partnerships", "description": "Opening new markets and building long-term partnerships that create value for both sides.", "icon": "handshake", "order": 3 },
-    { "id": "e5", "title": "Team & Culture", "description": "Hiring well, growing people and building a culture where ownership is the default.", "icon": "team", "order": 4 },
-    { "id": "e6", "title": "Digital Transformation", "description": "Helping businesses move online — technology, process and people working together.", "icon": "rocket", "order": 5 }
+    {
+      "id": "e1",
+      "title": "Brand Management",
+      "description": "Managing brands end to end: positioning, identity and how a brand shows up in every channel.",
+      "icon": "sparkles",
+      "order": 0
+    },
+    {
+      "id": "e2",
+      "title": "Digital Marketing Strategy",
+      "description": "Planning campaigns across social, search and content that bring in customers.",
+      "icon": "megaphone",
+      "order": 1
+    },
+    {
+      "id": "e3",
+      "title": "E-commerce",
+      "description": "Running an online store: product range, pricing, promotion and delivery.",
+      "icon": "rocket",
+      "order": 2
+    },
+    {
+      "id": "e4",
+      "title": "Business Leadership",
+      "description": "Setting direction and running a company with clear priorities.",
+      "icon": "compass",
+      "order": 3
+    },
+    {
+      "id": "e5",
+      "title": "Brand Development",
+      "description": "Growing a young brand's reach and reputation, as at Online Tech Academy.",
+      "icon": "target",
+      "order": 4
+    },
+    {
+      "id": "e6",
+      "title": "Digital Business",
+      "description": "Helping businesses and entrepreneurs build and grow online.",
+      "icon": "handshake",
+      "order": 5
+    }
   ],
   "ventures": [
     {
       "id": "v1",
-      "name": "ekhone.com",
-      "role": "Founder & Managing Director",
+      "name": "Ekhone",
+      "role": "Managing Director",
       "period": "Present",
-      "description": "A digital solutions company delivering software, e-commerce and digital marketing for growing businesses.",
+      "description": "An online shop in Bangladesh for electronics, gadgets and home essentials, from wireless neckbands and phones to desk lamps and kitchenware.",
       "url": "https://ekhone.com",
       "logo": "",
       "featured": true,
       "order": 0
     }
   ],
-  "achievements": [
-    { "id": "a1", "title": "Recognition title", "issuer": "Awarding organization", "year": "Year", "kind": "Award", "description": "Add awards, recognitions and features from the admin panel.", "url": "", "order": 0 },
-    { "id": "a2", "title": "Speaking engagement", "issuer": "Event or institution", "year": "Year", "kind": "Speaking", "description": "Talks, panels and workshops appear here.", "url": "", "order": 1 },
-    { "id": "a3", "title": "Media feature", "issuer": "Publication", "year": "Year", "kind": "Feature", "description": "Interviews and press coverage appear here.", "url": "", "order": 2 }
-  ],
-  "testimonials": [
-    {
-      "id": "t1",
-      "quote": "Testimonials from partners and clients will appear here. Add them from the admin panel.",
-      "name": "Partner name",
-      "position": "Position",
-      "company": "Company",
-      "avatar": "",
-      "published": true,
-      "order": 0
-    }
-  ],
-  "insights": [
-    {
-      "id": "i1",
-      "title": "Your first article or interview",
-      "excerpt": "Share articles, interviews, talks and podcasts. Each card can link out to the original.",
-      "kind": "Article",
-      "source": "LinkedIn",
-      "date": "",
-      "url": "",
-      "cover": "",
-      "published": true,
-      "order": 0
-    }
-  ],
-  "clients": [
-    { "id": "c1", "name": "Client One", "logo": "", "url": "", "order": 0 },
-    { "id": "c2", "name": "Client Two", "logo": "", "url": "", "order": 1 },
-    { "id": "c3", "name": "Client Three", "logo": "", "url": "", "order": 2 },
-    { "id": "c4", "name": "Client Four", "logo": "", "url": "", "order": 3 },
-    { "id": "c5", "name": "Client Five", "logo": "", "url": "", "order": 4 },
-    { "id": "c6", "name": "Client Six", "logo": "", "url": "", "order": 5 }
-  ]
+  "achievements": [],
+  "testimonials": [],
+  "insights": [],
+  "clients": []
 }

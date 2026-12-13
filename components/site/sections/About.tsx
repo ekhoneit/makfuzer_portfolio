@@ -11,13 +11,14 @@ export default function About({ profile }: { profile: Profile }) {
           <h2 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.08]">
             A marketer at heart, <em className="text-gold-gradient font-medium">a builder by choice.</em>
           </h2>
-          <div className="relative mt-10 overflow-hidden rounded-3xl border border-gold/25 bg-gradient-to-br from-navy to-[#070c18] p-8 text-[#eaeef6] md:p-10">
-            <span aria-hidden className="absolute -right-2 -top-10 font-display text-[11rem] leading-none text-gold/15">&ldquo;</span>
-            <p className="relative font-display text-2xl italic leading-snug md:text-[1.7rem]">
-              {profile.quote || "Growth is a habit you build into the company."}
-            </p>
-            <p className="relative mt-6 text-sm text-gold">— {profile.name}</p>
-          </div>
+          {/* Only his own words: no fallback quote is invented when none is set. */}
+          {profile.quote && (
+            <div className="relative mt-10 overflow-hidden rounded-3xl border border-gold/25 bg-gradient-to-br from-navy to-[#070c18] p-8 text-[#eaeef6] md:p-10">
+              <span aria-hidden className="absolute -right-2 -top-10 font-display text-[11rem] leading-none text-gold/15">&ldquo;</span>
+              <p className="relative font-display text-2xl italic leading-snug md:text-[1.7rem]">{profile.quote}</p>
+              <p className="relative mt-6 text-sm text-gold">— {profile.name}</p>
+            </div>
+          )}
         </Reveal>
 
         <div>
